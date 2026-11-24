@@ -769,6 +769,7 @@ namespace axlum
                 link.m_argv.push_back(tc.m_archiver);
                 if (tc.m_kind == CompilerKind::MSVC)
                 {
+                    link.m_rsp = true;
                     link.m_argv.insert(link.m_argv.end(), {"/nologo", "/OUT:" + link.m_outputs[0].string()});
                     if (t.m_compile.m_lto.value_or(false))
                         link.m_argv.push_back("/LTCG");
